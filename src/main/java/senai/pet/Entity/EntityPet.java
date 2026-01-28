@@ -1,14 +1,11 @@
 package senai.pet.Entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.Id;
 import senai.pet.enums.porte;
 import senai.pet.enums.tipo;
 
@@ -16,14 +13,13 @@ import senai.pet.enums.tipo;
 @Entity
 @Setter
 @Getter
-@AllArgsConstructor
 @NoArgsConstructor
 @Table(name =  "animais")
 
 public class EntityPet {
    @Id
    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+   private long id;
    private String nome;
    private int idade;
    private porte porte;
@@ -31,6 +27,14 @@ public class EntityPet {
    private String raca;
 
 
+
+   public EntityPet(@NotBlank @NotEmpty String nome, int idade, @NotBlank porte porte, @NotBlank tipo tipo, String raca) {
+      this.nome = nome;
+      this.idade = idade;
+      this.porte = porte;
+      this.tipo = tipo;
+      this.raca = raca;
+   }
 }
 
 

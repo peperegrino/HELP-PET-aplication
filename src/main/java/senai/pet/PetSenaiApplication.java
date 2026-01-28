@@ -8,6 +8,7 @@ public class PetSenaiApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(PetSenaiApplication.class, args);
+
     }
 
 }
